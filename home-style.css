@@ -1,0 +1,353 @@
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap");
+
+/* Material Symbols */
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #0a0f0d;
+  color: #f9fdf9;
+  min-height: 100vh;
+}
+
+/* Glass Panel Effect */
+.glass-panel {
+  background: rgba(32, 39, 36, 0.4);
+  backdrop-filter: blur(20px);
+}
+
+/* Glow Hover Effect */
+.glow-hover:hover {
+  box-shadow: 0 0 20px rgba(105, 246, 184, 0.2);
+}
+
+/* Text Glow */
+.text-glow {
+  text-shadow: 0 0 12px rgba(105, 246, 184, 0.5);
+}
+
+/* Navigation */
+nav.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: rgba(10, 15, 13, 0.8);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  height: 5rem;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.nav-content a.logo-link img {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-links a {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  color: rgba(10, 100, 80, 0.6);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: rgba(52, 211, 153, 0.8);
+}
+
+/* Main Content */
+main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Atmospheric Background Decorations */
+.atmosphere-glow {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.atmosphere-glow.primary {
+  top: 25%;
+  left: -5rem;
+  background-color: rgba(105, 246, 184, 0.05);
+}
+
+.atmosphere-glow.secondary {
+  bottom: 25%;
+  right: -5rem;
+  background-color: rgba(162, 243, 31, 0.05);
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 900px;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.header-section h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: #f9fdf9;
+}
+
+.header-section h1 .highlight {
+  color: #69f6b8;
+}
+
+.header-section p {
+  color: #a7aca9;
+  font-size: 1.25rem;
+  line-height: 1.625;
+  font-weight: 300;
+}
+
+/* Role Selection Grid */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .role-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Role Card */
+.role-card {
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  position: relative;
+  height: 100%;
+  background-color: #151b18;
+  border: 1px solid rgba(68, 73, 70, 0.15);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.role-card:hover {
+  transform: translateY(-0.5rem);
+}
+
+/* Card Hover Glow */
+.card-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card-glow.primary {
+  background: linear-gradient(
+    to bottom right,
+    rgba(105, 246, 184, 0.1),
+    transparent
+  );
+}
+
+.card-glow.secondary {
+  background: linear-gradient(
+    to bottom right,
+    rgba(162, 243, 31, 0.1),
+    transparent
+  );
+}
+
+.role-card:hover .card-glow {
+  opacity: 1;
+}
+
+/* Card Content */
+.card-content {
+  position: relative;
+  z-index: 10;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+}
+
+.icon-wrapper {
+  height: 64px;
+  width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a211e;
+  border: 1px solid rgba(105, 246, 184, 0.2);
+  border-radius: 0.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.protocol-badge {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a7aca9;
+  background-color: #202724;
+  padding: 0.25rem 0.75rem;
+}
+
+.card-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #f9fdf9;
+  transition: color 0.2s ease;
+}
+
+.role-card:hover .card-title.primary-title {
+  color: #69f6b8;
+}
+
+.role-card:hover .card-title.secondary-title {
+  color: #a2f31f;
+}
+
+.card-description {
+  color: #a7aca9;
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 100%;
+}
+
+/* Card Footer */
+.card-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tech-tags {
+  display: flex;
+  gap: 1rem;
+}
+
+.tech-tag {
+  font-size: 0.875rem;
+  font-family: "Inter", sans-serif;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(105, 246, 184, 0.1);
+  border-radius: 0.125rem;
+}
+
+.tech-tag.primary-tag {
+  color: rgba(105, 246, 184, 0.7);
+  background-color: rgba(105, 246, 184, 0.05);
+  border-color: rgba(105, 246, 184, 0.1);
+}
+
+.tech-tag.secondary-tag {
+  color: rgba(162, 243, 31, 0.7);
+  background-color: rgba(162, 243, 31, 0.05);
+  border-color: rgba(162, 243, 31, 0.1);
+}
+
+.arrow-icon {
+  opacity: 0;
+  transform: translateX(0);
+  transition: all 0.3s ease;
+}
+
+.role-card:hover .arrow-icon {
+  opacity: 1;
+  transform: translateX(0.5rem);
+}
+
+.arrow-icon.primary-arrow {
+  color: #69f6b8;
+}
+
+.arrow-icon.secondary-arrow {
+  color: #a2f31f;
+}
+
+/* Card Background Image */
+.card-bg-image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  transition: opacity 0.3s ease;
+}
+
+.role-card:hover .card-bg-image {
+  opacity: 0.2;
+}
+
+.card-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
